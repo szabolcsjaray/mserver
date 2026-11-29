@@ -454,3 +454,8 @@ img.showPlayerImg {
   background-color: deepskyblue;
   color: lightcyan;
 }
+
+.darker {
+  filter: brightness(.7);
+  transition: filter 1.5s;
+}

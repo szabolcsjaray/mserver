@@ -188,19 +188,23 @@ Games.cgames = [
             [States.FIRST_NIGHT, RuleAction.MESSAGE, "Első éjszaka, kövesd az utasításokat!"],
             [States.FIRST_NIGHT, RuleAction.SHOW, Html.FIRST_NIGHT_OVERLAY],
             [States.FIRST_NIGHT, RuleAction.RUN, City.firstNightChameleon],
+            [States.FIRST_NIGHT, RuleAction.RUN, City.sunset],
 
             [States.DAY, RuleAction.MESSAGE, "Nappal van, mindenki ébren!"],
             [States.DAY, RuleAction.SHOW_ALL, Html.HANG_PLAYER_BUTTON],
+            [States.DAY, RuleAction.RUN, City.sunrise],
             
             [States.NIGHT, RuleAction.MESSAGE, "Éjszaka van, mindenki aludjon!"],
             [States.NIGHT, RuleAction.HIDE_ALL, Html.HANG_PLAYER_BUTTON],
             [States.NIGHT, RuleAction.SHOW, Html.NIGHT_OVERLAY],
             [States.NIGHT, RuleAction.RUN, City.nightMurder],
+            [States.NIGHT, RuleAction.RUN, City.sunset],
 
             [States.MORNING, RuleAction.MESSAGE, "Reggel van, mindenki ébredjen fel!"],
             [States.MORNING, RuleAction.HIDE, Html.NIGHT_OVERLAY],
             [States.MORNING, RuleAction.SHOW, Html.MORNING_OVERLAY],
             [States.MORNING, RuleAction.RUN, City.morningCalculations],
+            [States.MORNING, RuleAction.RUN, City.sunrise],
 
             [States.CLOSING, RuleAction.HIDE_CLASS, Html.ROLE_ICON_CLASS],
             [States.CLOSING, RuleAction.SHOW_CLASS, Html.REMOVE_PLAYER_CLASS]

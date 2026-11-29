@@ -381,6 +381,7 @@ export const City = {
             }
             el(Html.HUNG_LOVER_NAME).innerHTML = smartList(sl) + " is meghalt szerelmi bánatában!";
             el(Html.DAY_NEXT_BUTTON).onclick = () => {
+               el(Html.HUNG_LOVER_NAME).innerHTML = "";
                el(Html.DAY_OVERLAY).style.display = "none";
             }
         }
@@ -394,18 +395,22 @@ export const City = {
     },
     nightMurder : function() {
         console.log("Night murder phase");
+        let kilnames = [];
         Players.players.map((p) => {
             p.lover = [];
             p.killed = false;
             p.saved = false;
             p.getHoover = false; 
             p.resurrected = false;
+            if ((p.role == CityPlayers.KILLER || p.role == CityPlayers.MAFFIA) && p.alive) kilnames.push(p.name);
         });
         el(Html.GAME_END_MORNING).innerHTML = "";
         el(Html.NIGHT_OVERLAY).style.display = "block";
         el(Html.NIGHT_EVENT).style.display = "block";
         el(Html.NIGHT_NEXT_BUTTON).style.display = "none";
-        el(Html.NE_MESSAGE).innerHTML = `Kit öltek meg a gyilkosok az éjszaka folyamán?`;
+        let knl = smartList(kilnames);
+        el(Html.NE_MESSAGE).innerHTML = `A gyilkosok (<span class="curName">${knl}</span>) végezzék a dolgukat!<br>
+        Kit öltek meg?`;
         el(Html.NE_SELECT).innerHTML = "<option value='-1'>Senkit</option>";
         el(Html.NE_SELECT).style.display = "block";
         el(Html.NE_SELECT2).style.display = "none";
@@ -817,6 +822,7 @@ export const City = {
         el(Html.MORNING_MESSAGE).innerHTML = morningMS;
         City.checkDeathFollowup(deathroll);
         let end = City.checkCityEnd();
+
         el(Html.MORNING_NEXT_BUTTON).onclick = () => {
                 el(Html.MORNING_OVERLAY).style.display = "none";
                 Games.stepPhase();
@@ -994,7 +1000,14 @@ export const City = {
         if (end) {
             winMS += `<p id="winnersList">Győzött ${smartList(winners, winners.length > 2)}!</p>`;
             City.displayImportantMessage(winMS);
+            el(Html.NEXT_BUTTON).disabled = true;
         }
         return end;
+    },
+    sunset : function () {
+        document.body.classList.add("darker");
+    },
+    sunrise : function () {
+        document.body.classList.remove("darker");
     }
 };

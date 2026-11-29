@@ -117,6 +117,9 @@ function pointsReset() {
       points[i] = 40;
     }
     refreshPoints();
+    if (Games.running == Games.CITY) {
+      location.reload ();
+    }
 }
 
 export function refreshPoints() {
