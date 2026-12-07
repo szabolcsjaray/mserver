@@ -112,7 +112,8 @@ Games.cgames = [
             [States.PLAY, RuleAction.HIDE_ALL, Html.MINUS_DROP_NUM_BUTTON],
 
             [States.ALL, RuleAction.ALLOW_MINUS_AT_DROP_NUM, true],
-            [States.ALL, RuleAction.DROP_DECREASE_POINT, false]
+            [States.ALL, RuleAction.DROP_DECREASE_POINT, false],
+            [States.ALL, RuleAction.SHOW_POINT_STRIP, true]
         ],
         0,
         100

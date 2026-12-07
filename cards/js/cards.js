@@ -125,11 +125,23 @@ function pointsReset() {
 export function refreshPoints() {
     for(let i = 0; i < MAX_PLAYER_NUM; i++) {
         el("pont"+i).innerHTML = points[i];
+        refreshStrip(i);
     }
+}
+
+function refreshStrip(i) {
+  if (Engine.getValue(RuleAction.SHOW_POINT_STRIP)) {
+    el("pointStrip"+i).style.display = "block";
+    let maxPoint = Games.cgames[Games.running].endPoint;
+    el("pointStrip"+i).style.width = (points[i] / maxPoint * 100) + "%";
+  } else {
+    el("pointStrip"+i).style.display = "none";
+  }
 }
 
 export function addPoint(i, point) {
   points[i] += point;
+  refreshStrip(i);
   el("pont"+i).innerHTML = "" + points[i] 
     + (lastPoints[i] != NO_LAST_POINT ? " (" + lastPoints[i] + ")" : "");
 }  
@@ -221,7 +233,8 @@ function winnerSet(evt) {
 
 function fillBoxes() {
   for(let i = 0; i < MAX_PLAYER_NUM; i++) {
-      let html = "        <div class=\"name\" id=\"name"+i+"\"></div>"
+      let html = "<div class=\"pointStrip\" id=\"pointStrip"+i+"\"></div>"
+        + "<div class=\"name\" id=\"name"+i+"\"></div>"
         + "<img class=\"role\" src=\"img/severity-unknown-svgrepo-com.svg\" id=\"roleIcon_"+i+"\">"
         + "<div class=\"playerData\">"
         + "<div class=\"point\" id=\"pont"+i+"\">0</div>"

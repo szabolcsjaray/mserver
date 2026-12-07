@@ -75,5 +75,7 @@ export const Html = {
     GAME_END_DAY : "gameEndD",
     BOX : "box",
     NAME: "name",
+    POINT_STRIP: "pointStrip",
+    POINT_STRIP_CLASS: "pointStrip",
     DUMMY : ""
 };
