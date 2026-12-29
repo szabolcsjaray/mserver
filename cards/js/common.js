@@ -1,9 +1,11 @@
 // common stuff
-export const MAX_PLAYER_NUM = 10;
+export const MAX_PLAYER_NUM = 20;
 export const NO_LAST_POINT = 100000;
 
-export const points = [40, 40, 40, 40, 40, 40, 40, 40, 40, 40];
+export const points = [40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40];
 export const lastPoints = [
+    NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT,
+    NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT,
     NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT,
     NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT, NO_LAST_POINT
 ];

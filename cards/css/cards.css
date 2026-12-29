@@ -78,7 +78,7 @@
 
     .playerData {
         position: absolute;
-        right: 30px;
+        right: 0px;
         top: 0px;
     }
 
@@ -468,4 +468,17 @@ img.showPlayerImg {
   height: 100%;
   background-color: #b1f38e;
   border-radius: 10px;
+}
+
+#playerColumn1 {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+  border-right: 1px solid black;
+}
+
+#playerColumn2 {
+  display: none;
+  width: 50%;
+  vertical-align: top;
 }

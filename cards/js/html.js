@@ -77,5 +77,6 @@ export const Html = {
     NAME: "name",
     POINT_STRIP: "pointStrip",
     POINT_STRIP_CLASS: "pointStrip",
+    PLAYER_DELETE: "playerDelete",
     DUMMY : ""
 };

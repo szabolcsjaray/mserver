@@ -7,11 +7,15 @@ import { States } from './states.js';
 import { Engine } from './engine.js';
 import { RuleAction } from './rules.js';
 
+var playerRemoveMode = false;
+
 function init() {
   Players.readStoredPlayers();
   el(Html.PLAY_BUTTON).onclick = gameMode;
   el(Html.TURN_BUTTON).onclick = countingMode;
   el("player").onclick = addPlayer;
+  el(Html.PLAYER_DELETE).onclick = deletePlayer;
+  addOnClicksToBoxes();
   el("newGame").onclick = startNewGame;
   el(Html.NEXT_BUTTON).onclick = City.nextPhase;
   el(Html.ROLES_SELECTED_BUTTON).onclick = City.nextPhase;
@@ -27,6 +31,19 @@ function init() {
   Players.readLastPlayers();
 
   Games.changeTo(Games.CITY);
+}
+
+function addOnClicksToBoxes() {
+  for(let i = 0; i < MAX_PLAYER_NUM; i++) {
+    el("box"+i).onclick = function() {
+      if (playerRemoveMode) {
+        if (Common.playerNum > 1) {
+          playerRemoveIndex(i);
+        }
+        playerRemoveMode = false;
+      }
+    }
+  }
 }
 
 // New game -----------------------------------------------
@@ -45,9 +62,16 @@ function doNewGame() {
 // Players --------------------------------
 
 function addPlayer() {
-  if (Common.playerNum <10) {
+  if (Common.playerNum < MAX_PLAYER_NUM) {
     openAddPlayerModal();
     el("newName").focus();
+  }
+}
+
+function deletePlayer() {
+  if (Common.playerNum > 1) {
+    alert("Kattints a játékosra, akit ki szeretnél venni a játékból!");
+    playerRemoveMode = true;
   }
 }
 
@@ -81,6 +105,10 @@ export function doAddPlayer(newName) {
     el("name" + Common.playerNum).innerHTML = newName;
     el("newName").value = "";
     Common.playerNum++;
+    if (Common.playerNum == MAX_PLAYER_NUM / 2 +1) {
+      switchDisplayTwoColumns();
+    }
+
     colorPlayerBlocks();
 }
 
@@ -88,9 +116,7 @@ function setName(i, name) {
   el("name"+i).innerHTML = name;
 }
 
-function playerRemove(evt) {
-  let id = parseInt(evt.target.id["playerRemove".length]);
-  if (id >= Common.playerNum) return;
+function playerRemoveIndex(id) {
   if (confirm("A játékos " + el("name"+id).innerText + " biztosan kiszáll?")) {
     points.splice(id, 1);
     Players.players.splice(id, 1);
@@ -104,10 +130,29 @@ function playerRemove(evt) {
     el("name" +(Common.playerNum-1)).innerHTML = "---";
     addPoint(Common.playerNum - 1, 0);
     Common.playerNum--;
+    if (Common.playerNum < MAX_PLAYER_NUM / 2 +1) {
+      switchDisplayOneColumns();
+    }
     colorPlayerBlocks();
   }
 }
 
+function playerRemove(evt) {
+  let id = parseInt(evt.target.id["playerRemove".length]);
+  if (id >= Common.playerNum) return;
+  playerRemoveIndex(id);
+}
+
+
+function switchDisplayTwoColumns() {
+      el("playerColumn1").style.width = "50%";
+      el("playerColumn2").style.display = "inline-block";
+}
+
+function switchDisplayOneColumns() {
+      el("playerColumn1").style.width = "100%";
+      el("playerColumn2").style.display = "none";
+}
 // Points --------------------------------------------
 
 function pointsReset() {
@@ -250,15 +295,15 @@ function fillBoxes() {
         + "<button class=\"hanging playerOp\" id=\"hangPlayer_"+i+"\">" 
         + "<img src=\"img/skull-and-bones-svgrepo-com.svg\" class=\"showPlayerImg\">"
         + "</button>"
-        + "</div>"
-        + "<button class=\"menet remove\" id=\"playerRemove"+i+"\"> X </button>";
+        + "</div>";
+        //+ "<button class=\"menet remove\" id=\"playerRemove"+i+"\"> X </button>";
       el("box"+i).innerHTML = html;
       el("minus1_"+i).onclick = doMinus1;
       el("minusM_"+i).onclick = doMinusM;
       el("up_"+i).onclick = doUp;
       el("down_"+i).onclick = doDown;
       el("name"+i).onclick = winnerSet;
-      el("playerRemove"+i).onclick = playerRemove;
+      //el("playerRemove"+i).onclick = playerRemove;
       el("dropNum_"+i).onfocus = zeroField;
       el(Html.SHOW_PLAYER_CLASS + "_" + i).onclick = City.showPlayer;
       el(Html.HANG_PLAYER_BUTTON + "_" + i).onclick = City.hangPlayer;
