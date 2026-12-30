@@ -6,7 +6,7 @@ import { Players } from '../player.js';
 import { States } from "../states.js";
 
 export const City = {
-    testMode : true, //TODO: false if game is ready
+    testMode : false, //TODO: false if game is ready
     activeRoles : [],
     hoovergun: 0, //0: no Hoover and Watergun, 1: one of them is alive, 2: 2 of them are alive
     chamhooverXtra: [], //who previously 0: getHoover, 1: getWater, 2: double hoover
@@ -957,18 +957,7 @@ export const City = {
                 }
             }
         }
-        //Forecaster
-        for (let i = 0; i < Common.playerNum; i++) {
-            let p = Players.players[i];
-            if (p.alive && p.role == CityPlayers.FORECASTER && p.forecast == City.day) {
-                let wn = p.name + " (" + p.role.nev;
-                let wn2 = p.chameleon ? " - kaméleon)" : ")";
-                wn = wn + wn2;
-                winners.push(wn);
-                end = true;
-            }
-        }
-        
+                
         //Hoover
         if (City.hoovergun > 1) {
             let alives = [];
@@ -998,6 +987,17 @@ export const City = {
         
             
         if (end) {
+            //Forecaster
+            for (let i = 0; i < Common.playerNum; i++) {
+                let p = Players.players[i];
+                if (p.alive && p.role == CityPlayers.FORECASTER && p.forecast == City.day) {
+                    let wn = p.name + " (" + p.role.nev;
+                    let wn2 = p.chameleon ? " - kaméleon)" : ")";
+                    wn = wn + wn2;
+                    winners.push(wn);
+                    end = true;
+                }
+            }
             winMS += `<p id="winnersList">Győzött ${smartList(winners, winners.length > 2)}!</p>`;
             City.displayImportantMessage(winMS);
             el(Html.NEXT_BUTTON).disabled = true;
