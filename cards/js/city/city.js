@@ -147,8 +147,10 @@ export const City = {
         if (target.tagName == "IMG") {
             target = target.parentElement;
         }
-
-        let id = target.id[Html.SHOW_PLAYER_CLASS.length + 1];
+        
+        //let id = target.id[Html.SHOW_PLAYER_CLASS.length + 1];
+        let preid = target.id.split("_");
+        let id = preid[1];
         if (id >= Common.playerNum) return;
         el(Html.SHOW_PLAYER_CLASS + "_" +id).style.backgroundColor = "rgb(118, 170, 118)";
         City.showRole(id);
@@ -362,7 +364,9 @@ export const City = {
         if (target.tagName == "IMG") {
             target = target.parentElement;
         }
-        let id = target.id[Html.HANG_PLAYER_BUTTON.length + 1];
+        //let id = target.id[Html.HANG_PLAYER_BUTTON.length + 1];
+        let preid = target.id.split("_");
+        let id = preid[1];
         if (id >= Common.playerNum) return;
         let checkDead = [id];
         let hungman = Players.players[id];
