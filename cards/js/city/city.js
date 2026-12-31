@@ -6,7 +6,7 @@ import { Players } from '../player.js';
 import { States } from "../states.js";
 
 export const City = {
-    testMode : true, //TODO: false if game is ready
+    testMode : false, //TODO: false if game is ready
     activeRoles : [],
     hoovergun: 0, //0: no Hoover and Watergun, 1: one of them is alive, 2: 2 of them are alive
     chamhooverXtra: [], //who previously 0: getHoover, 1: getWater, 2: double hoover
