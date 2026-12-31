@@ -390,11 +390,14 @@ export const City = {
             }
         }
         el(Html.BOX + id).classList.add("deadPlayer");
+        let end = false;
         if (hungman.role == CityPlayers.CLOWN) {
-            City.checkCityEnd([id]);
+            end = City.checkCityEnd([id]);
         }
         City.checkDeathFollowup(checkDead);
-        let end = City.checkCityEnd();
+        if (!end) {
+            end = City.checkCityEnd();
+        }
         if (!end) Games.stepPhase();
     },
     nightMurder : function() {
@@ -931,7 +934,8 @@ export const City = {
             if (Players.players[winners[0]].chameleon) winame += " - kaméleon";
             winMS += `<p id="winnersList">Győzött ${winame})!</p>`;
             City.displayImportantMessage(winMS);
-            return end;
+            el(Html.NEXT_BUTTON).disabled = true;
+            return true;
         }
         let levils = getObjs(living, "evil", true);
         let lgoods = getObjs(living, "evil", false);
