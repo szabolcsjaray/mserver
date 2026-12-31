@@ -10,6 +10,7 @@
       display: grid;
       grid-template-rows: 80px 1fr; /* Header takes 80px, rest for content */
       background-color: #201e1e;
+      transition: filter 1.5s;
     }
 
     header {
@@ -457,7 +458,6 @@ img.showPlayerImg {
 
 .darker {
   filter: brightness(.7);
-  transition: filter 1.5s;
 }
 
 .pointStrip  {

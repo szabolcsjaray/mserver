@@ -6,7 +6,7 @@ import { Players } from '../player.js';
 import { States } from "../states.js";
 
 export const City = {
-    testMode : false, //TODO: false if game is ready
+    testMode : true, //TODO: false if game is ready
     activeRoles : [],
     hoovergun: 0, //0: no Hoover and Watergun, 1: one of them is alive, 2: 2 of them are alive
     chamhooverXtra: [], //who previously 0: getHoover, 1: getWater, 2: double hoover
@@ -926,6 +926,7 @@ export const City = {
             end = true;
             winMS += "<p>Mindenki veszített!</p>";
             City.displayImportantMessage(winMS);
+            el(Html.NEXT_BUTTON).disabled = true;
             return end;
         }
         //Clown
@@ -933,9 +934,11 @@ export const City = {
             let winame = Players.players[winners[0]].name + " (Bohóc";
             if (Players.players[winners[0]].chameleon) winame += " - kaméleon";
             winMS += `<p id="winnersList">Győzött ${winame})!</p>`;
-            City.displayImportantMessage(winMS);
-            el(Html.NEXT_BUTTON).disabled = true;
-            return true;
+            //City.displayImportantMessage(winMS);
+            //el(Html.NEXT_BUTTON).disabled = true;
+            //return true;
+            end = true;
+            winners=[];
         }
         let levils = getObjs(living, "evil", true);
         let lgoods = getObjs(living, "evil", false);
@@ -1006,7 +1009,9 @@ export const City = {
                     end = true;
                 }
             }
-            winMS += `<p id="winnersList">Győzött ${smartList(winners, winners.length > 2)}!</p>`;
+            if (winners.length > 0) {
+                winMS += `<p id="winnersList">Győzött ${smartList(winners, winners.length > 2)}!</p>`;
+            }
             City.displayImportantMessage(winMS);
             el(Html.NEXT_BUTTON).disabled = true;
         }
